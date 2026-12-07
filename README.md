@@ -50,6 +50,30 @@ The physical **RST** button is a plain hardware reboot (the network association 
 
 After a factory reset the device must be paired again.
 
+## Flashing a release (no build needed)
+
+Each version tag (`vX.Y.Z`) publishes ready-to-flash binaries on the
+[Releases](../../releases) page.
+
+1. Download from the release assets:
+   - `zigbee_scanner-vX.Y.Z.merged.bin`: complete image (bootloader + partitions + app).
+     Use it for a new board or to be safe.
+   - `zigbee_scanner-vX.Y.Z.bin`: application only. Use it to update a board that already runs this firmware.
+2. Install [esptool](https://docs.espressif.com/projects/esptool/) (`pip install esptool`).
+3. Plug the board in over USB and flash it (adapt the port: `/dev/ttyACM0` on Linux, `COMx` on Windows):
+
+```sh
+# Complete image (address 0x0)
+esptool --chip esp32c6 -p /dev/ttyACM0 -b 460800 write-flash 0x0 zigbee_scanner-vX.Y.Z.merged.bin
+
+# or application only (address 0x10000)
+esptool --chip esp32c6 -p /dev/ttyACM0 -b 460800 write-flash 0x10000 zigbee_scanner-vX.Y.Z.bin
+```
+
+If the board is not detected, hold **BOOT** while plugging it in to enter the bootloader.
+On Linux your user must be in the `dialout` group.
+A board that was never paired must join your network first (see [Usage](#usage)).
+
 ## Building (Arduino IDE)
 
 ### Requirements
