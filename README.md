@@ -54,7 +54,7 @@ After a factory reset the device must be paired again.
 
 ### Requirements
 
-- Arduino IDE 2.x with the **esp32** board package by Espressif (3.1.1 tested).
+- Arduino IDE 2.x with the **esp32** board package by Espressif (3.3.0 tested; 3.1.1 and 3.2.0 lack some `ZigbeeAnalog` methods).
   Add this URL under *File → Preferences → Additional boards manager URLs*:
   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 - Libraries (Library Manager):
