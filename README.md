@@ -58,8 +58,8 @@ After a factory reset the device must be paired again.
   Add this URL under *File → Preferences → Additional boards manager URLs*:
   `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
 - Libraries (Library Manager):
-  - **OneButton** (Matthias Hertel)
-  - **GFX Library for Arduino** (moononournation)
+  - **OneButton** 2.6.2 (Matthias Hertel)
+  - **GFX Library for Arduino** 1.7.0 (moononournation)
 
 ![Board selection](pictures/setup_v02.png)
 
